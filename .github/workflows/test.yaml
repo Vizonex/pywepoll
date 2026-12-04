@@ -13,9 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
-permissions:
-  pull-requests: write
-  contents: write
 
 
 jobs:
@@ -58,6 +55,9 @@ jobs:
       shell: bash
 
   dependabot:
+    permissions:
+      pull-requests: write
+      contents: write
     needs: [build]
     runs-on: ubuntu-latest
     if: ${{ github.actor == 'dependabot[bot]' }}
