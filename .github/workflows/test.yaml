@@ -16,7 +16,7 @@ concurrency:
 
 
 jobs:
-  test:
+  build:
     name: Test on ${{ matrix.os }} / Python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -55,7 +55,7 @@ jobs:
       shell: bash
 
   dependabot:
-    needs: [test]
+    needs: [build]
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     permissions:
